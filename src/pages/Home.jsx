@@ -77,7 +77,7 @@ const Home = () => {
       <section className="border-b border-ink-200/80 bg-white px-4 py-7 dark:border-ink-800 dark:bg-ink-950 lg:px-8 lg:py-10">
         <div className="mx-auto grid w-full max-w-6xl gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(360px,0.82fr)] lg:items-center">
           <div>
-            <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-brand-200 bg-brand-50 px-3 py-1.5 text-xs font-bold text-brand-700 dark:border-brand-900 dark:bg-brand-900/20 dark:text-brand-300">
+            <div className="mb-4 flex items-center gap-2 text-xs font-bold text-brand-700 dark:text-brand-300">
               <span className="h-2 w-2 rounded-full bg-brand-500" />
               Moving Ghana, one trip at a time
             </div>
