@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { MapContainer, TileLayer, Marker, Popup, Polyline } from "react-leaflet";
-import { Star } from "lucide-react";
+import { Star, Radio, BusFront } from "lucide-react";
 import AppShell from "../components/layout/AppShell";
 import SegmentedControl from "../components/ui/SegmentedControl";
 import ModeBadge from "../components/ui/ModeBadge";
@@ -30,7 +30,13 @@ const LiveMap = () => {
 
   return (
     <AppShell title="Live map" fullBleed>
-      <div className="mx-auto w-full max-w-5xl space-y-3 p-4 pb-2 lg:px-6">
+      <div className="mx-auto flex w-full max-w-6xl flex-col gap-3 p-4 pb-3 sm:flex-row sm:items-center sm:justify-between lg:px-8 lg:pt-6">
+        <div>
+          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-brand-600">
+            <Radio size={14} /> Live simulation
+          </div>
+          <p className="mt-1 text-sm text-ink-500">{cityVehicles.length} vehicles moving across {city.name}</p>
+        </div>
         <SegmentedControl
           options={MAP_CITIES.map((c) => ({ value: c.id, label: c.name }))}
           value={cityId}
@@ -38,8 +44,8 @@ const LiveMap = () => {
         />
       </div>
 
-      <div className="mx-auto w-full max-w-5xl lg:px-6">
-        <div className="h-[60svh] w-full overflow-hidden sm:h-[68svh] lg:h-[calc(100svh-220px)] lg:rounded-2xl lg:border lg:border-ink-100 lg:dark:border-ink-800">
+      <div className="mx-auto w-full max-w-6xl px-4 lg:px-8">
+        <div className="h-[58svh] min-h-[420px] w-full overflow-hidden rounded-2xl border border-ink-200 bg-ink-100 shadow-[0_20px_50px_-38px_rgba(29,51,69,0.55)] sm:h-[68svh] lg:h-[calc(100svh-230px)] lg:dark:border-ink-800">
         <MapContainer key={cityId} center={[city.lat, city.lng]} zoom={13} className="h-full w-full">
           <TileLayer
             attribution='&copy; OpenStreetMap contributors'
@@ -75,7 +81,7 @@ const LiveMap = () => {
             const route = cityRoutes.find((r) => r.id === vehicle.routeId);
             if (!pos || !route) return null;
             return (
-              <Marker key={vehicle.id} position={[pos.lat, pos.lng]} icon={vehicleIcon(route.color)}>
+              <Marker key={vehicle.id} position={[pos.lat, pos.lng]} icon={vehicleIcon(route.color, vehicle.mode)}>
                 <Popup>
                   <div className="space-y-1">
                     <ModeBadge mode={vehicle.mode} />
@@ -90,8 +96,11 @@ const LiveMap = () => {
         </div>
       </div>
 
-      <div className="mx-auto w-full max-w-5xl space-y-2 p-4 lg:px-6">
-        <p className="text-xs font-semibold uppercase tracking-wide text-ink-400">Routes in {city.name}</p>
+      <div className="mx-auto w-full max-w-6xl space-y-3 p-4 lg:px-8 lg:pb-8">
+        <div className="flex items-center justify-between">
+          <p className="text-xs font-bold uppercase tracking-[0.14em] text-ink-400">Routes in {city.name}</p>
+          <span className="flex items-center gap-1 text-[11px] font-semibold text-ink-400"><BusFront size={13} /> Moving vehicles</span>
+        </div>
         <div className="flex flex-wrap gap-2">
           {cityRoutes.map((route) => (
             <span

@@ -1,4 +1,5 @@
-import { HashRouter, Routes, Route } from "react-router-dom";
+import { useEffect } from "react";
+import { HashRouter, Routes, Route, useLocation } from "react-router-dom";
 import Home from "./pages/Home";
 import FareCalculator from "./pages/FareCalculator";
 import LiveMap from "./pages/LiveMap";
@@ -9,9 +10,20 @@ import BookingSeats from "./pages/BookingSeats";
 import TicketPage from "./pages/Ticket";
 import Saved from "./pages/Saved";
 
-function App() {
+const ScrollToTop = () => {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  }, [pathname]);
+
+  return null;
+};
+
+const App = () => {
   return (
     <HashRouter>
+      <ScrollToTop />
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/fares" element={<FareCalculator />} />
@@ -25,6 +37,6 @@ function App() {
       </Routes>
     </HashRouter>
   );
-}
+};
 
 export default App;

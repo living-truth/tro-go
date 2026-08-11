@@ -1,18 +1,18 @@
 import L from "leaflet";
 
-export function vehicleIcon(color) {
+export function vehicleIcon(color, mode = "trotro") {
   return L.divIcon({
     className: "",
-    html: `<div style="width:16px;height:16px;border-radius:9999px;background:${color};border:2px solid white;box-shadow:0 1px 4px rgba(0,0,0,0.4)"></div>`,
-    iconSize: [16, 16],
-    iconAnchor: [8, 8],
+    html: `<div class="map-vehicle-marker" style="--vehicle-color:${color}" aria-label="${mode} vehicle"><span></span><i></i><b></b></div>`,
+    iconSize: [30, 24],
+    iconAnchor: [15, 12],
   });
 }
 
 export function stationIcon() {
   return L.divIcon({
     className: "",
-    html: `<div style="width:10px;height:10px;border-radius:9999px;background:#131316;border:2px solid white;box-shadow:0 1px 3px rgba(0,0,0,0.3)"></div>`,
+    html: `<div class="map-station-marker"></div>`,
     iconSize: [10, 10],
     iconAnchor: [5, 5],
   });

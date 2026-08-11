@@ -23,7 +23,7 @@ const JourneyResultCard = ({ option, onBoard }) => {
   const isSaved = useSavedStore((s) => s.isRouteSaved(option.legs[0].route.id));
 
   return (
-    <Card>
+    <Card className="flex h-full flex-col transition hover:border-brand-300 hover:shadow-[0_18px_36px_-28px_rgba(47,101,143,0.5)]">
       <div className="mb-3 flex items-start justify-between">
         <div className="flex flex-col gap-1.5">
           {option.legs.map((leg, i) => (
@@ -56,7 +56,7 @@ const JourneyResultCard = ({ option, onBoard }) => {
         </span>
       </div>
 
-      <Button className="w-full" onClick={() => onBoard(option.legs[0])}>
+      <Button className="mt-auto w-full" onClick={() => onBoard(option.legs[0])}>
         Board this {option.legs[0].route.mode === "mmt" ? "bus" : "trotro"} <ArrowRight size={15} />
       </Button>
     </Card>

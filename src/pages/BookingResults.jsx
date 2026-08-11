@@ -17,7 +17,7 @@ const BookingResults = () => {
   const corridor = corridorById(corridorId);
   const trips = useMemo(
     () => (corridor && date ? getTripsForCorridor(corridorId, date, direction) : []),
-    [corridorId, date, direction]
+    [corridor, corridorId, date, direction]
   );
 
   if (!corridor) {

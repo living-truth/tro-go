@@ -6,21 +6,21 @@ import { trotroFare, mmtFare } from "./fares";
 // between consecutive stops stand in for the actual road path.
 const RAW_ROUTES = [
   // Accra trotro
-  { id: "acc-circle-kaneshie", mode: "trotro", cityId: "accra", name: "Circle ↔ Kaneshie", stops: ["circle", "kaneshie"], color: "#e0862c" },
-  { id: "acc-circle-achimota", mode: "trotro", cityId: "accra", name: "Circle ↔ Achimota", stops: ["circle", "achimota"], color: "#2c8ee0" },
-  { id: "acc-circle-madina", mode: "trotro", cityId: "accra", name: "Circle ↔ Madina", stops: ["circle", "37-military", "madina"], color: "#5ac264" },
-  { id: "acc-kaneshie-mallam", mode: "trotro", cityId: "accra", name: "Kaneshie ↔ Mallam", stops: ["kaneshie", "dansoman", "mallam"], color: "#c25a9e" },
-  { id: "acc-achimota-lapaz", mode: "trotro", cityId: "accra", name: "Achimota ↔ Lapaz", stops: ["achimota", "lapaz"], color: "#e0c02c" },
-  { id: "acc-tema-station-ashaiman", mode: "trotro", cityId: "accra", name: "Tema Station ↔ Ashaiman", stops: ["tema-station", "ashaiman"], color: "#e04c2c" },
-  { id: "acc-madina-adenta", mode: "trotro", cityId: "accra", name: "Madina ↔ Adenta Barrier", stops: ["madina", "adenta"], color: "#2ce0c2" },
-  { id: "acc-osu-circle", mode: "trotro", cityId: "accra", name: "Osu ↔ Circle", stops: ["osu", "accra-central", "circle"], color: "#9e5ac2" },
+  { id: "acc-circle-kaneshie", mode: "trotro", cityId: "accra", name: "Circle ↔ Kaneshie", stops: ["circle", "kaneshie"], color: "#49677f" },
+  { id: "acc-circle-achimota", mode: "trotro", cityId: "accra", name: "Circle ↔ Achimota", stops: ["circle", "achimota"], color: "#3f7196" },
+  { id: "acc-circle-madina", mode: "trotro", cityId: "accra", name: "Circle ↔ Madina", stops: ["circle", "37-military", "madina"], color: "#527a96" },
+  { id: "acc-kaneshie-mallam", mode: "trotro", cityId: "accra", name: "Kaneshie ↔ Mallam", stops: ["kaneshie", "dansoman", "mallam"], color: "#6b7f91" },
+  { id: "acc-achimota-lapaz", mode: "trotro", cityId: "accra", name: "Achimota ↔ Lapaz", stops: ["achimota", "lapaz"], color: "#7896aa" },
+  { id: "acc-tema-station-ashaiman", mode: "trotro", cityId: "accra", name: "Tema Station ↔ Ashaiman", stops: ["tema-station", "ashaiman"], color: "#365b78" },
+  { id: "acc-madina-adenta", mode: "trotro", cityId: "accra", name: "Madina ↔ Adenta Barrier", stops: ["madina", "adenta"], color: "#63859c" },
+  { id: "acc-osu-circle", mode: "trotro", cityId: "accra", name: "Osu ↔ Circle", stops: ["osu", "accra-central", "circle"], color: "#53677b" },
   { id: "acc-mmt-achimota-tema", mode: "mmt", cityId: "accra", name: "Achimota ↔ Circle ↔ Tema Station", stops: ["achimota", "circle", "tema-station"], color: "#1e6fb8" },
   { id: "acc-mmt-madina-central", mode: "mmt", cityId: "accra", name: "Madina ↔ Adenta ↔ Accra Central", stops: ["madina", "adenta", "accra-central"], color: "#1e6fb8" },
 
   // Kumasi trotro
-  { id: "kum-kejetia-bantama", mode: "trotro", cityId: "kumasi", name: "Kejetia ↔ Bantama", stops: ["kejetia", "bantama"], color: "#e0862c" },
-  { id: "kum-kejetia-asafo", mode: "trotro", cityId: "kumasi", name: "Kejetia ↔ Asafo", stops: ["kejetia", "adum", "asafo"], color: "#2c8ee0" },
-  { id: "kum-kejetia-suame", mode: "trotro", cityId: "kumasi", name: "Kejetia ↔ Suame Magazine", stops: ["kejetia", "suame"], color: "#5ac264" },
+  { id: "kum-kejetia-bantama", mode: "trotro", cityId: "kumasi", name: "Kejetia ↔ Bantama", stops: ["kejetia", "bantama"], color: "#49677f" },
+  { id: "kum-kejetia-asafo", mode: "trotro", cityId: "kumasi", name: "Kejetia ↔ Asafo", stops: ["kejetia", "adum", "asafo"], color: "#3f7196" },
+  { id: "kum-kejetia-suame", mode: "trotro", cityId: "kumasi", name: "Kejetia ↔ Suame Magazine", stops: ["kejetia", "suame"], color: "#527a96" },
   { id: "kum-mmt-kejetia-suame", mode: "mmt", cityId: "kumasi", name: "Kejetia ↔ Suame Magazine (MMT)", stops: ["kejetia", "suame"], color: "#1e6fb8" },
 ];
 
