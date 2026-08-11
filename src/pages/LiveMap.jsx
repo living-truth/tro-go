@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { MapContainer, TileLayer, Marker, Popup, Polyline } from "react-leaflet";
-import { Star, Radio, BusFront } from "lucide-react";
+import { Star, Radio, CircleDot } from "lucide-react";
 import AppShell from "../components/layout/AppShell";
 import SegmentedControl from "../components/ui/SegmentedControl";
 import ModeBadge from "../components/ui/ModeBadge";
@@ -99,7 +99,7 @@ const LiveMap = () => {
       <div className="mx-auto w-full max-w-6xl space-y-3 p-4 lg:px-8 lg:pb-8">
         <div className="flex items-center justify-between">
           <p className="text-xs font-bold uppercase tracking-[0.14em] text-ink-400">Routes in {city.name}</p>
-          <span className="flex items-center gap-1 text-[11px] font-semibold text-ink-400"><BusFront size={13} /> Moving vehicles</span>
+          <span className="flex items-center gap-1 text-[11px] font-semibold text-ink-400"><CircleDot size={13} /> Moving vehicles</span>
         </div>
         <div className="flex flex-wrap gap-2">
           {cityRoutes.map((route) => (

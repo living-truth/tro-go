@@ -186,37 +186,15 @@ input:focus-visible {
   animation: transit-drive-reverse 14s linear infinite;
 }
 
-.map-vehicle-marker {
-  position: relative;
-  width: 30px;
-  height: 22px;
-  border: 2px solid #fff;
-  border-radius: 7px 7px 5px 5px;
+.map-vehicle-dot {
+  width: 16px;
+  height: 16px;
+  border: 3px solid #fff;
+  border-radius: 999px;
   background: var(--vehicle-color, #3e6583);
-  box-shadow: 0 5px 13px rgba(22, 40, 54, 0.28);
+  box-shadow: 0 3px 10px rgba(22, 40, 54, 0.34);
   animation: map-vehicle-float 1.7s ease-in-out infinite;
 }
-
-.map-vehicle-marker span {
-  position: absolute;
-  inset: 4px 5px 8px;
-  border-radius: 2px;
-  background: #dce8f1;
-}
-
-.map-vehicle-marker i,
-.map-vehicle-marker b {
-  position: absolute;
-  bottom: -4px;
-  width: 6px;
-  height: 6px;
-  border: 2px solid #fff;
-  border-radius: 999px;
-  background: #263746;
-}
-
-.map-vehicle-marker i { left: 4px; }
-.map-vehicle-marker b { right: 4px; }
 
 .map-station-marker {
   width: 11px;

@@ -3,9 +3,9 @@ import L from "leaflet";
 export function vehicleIcon(color, mode = "trotro") {
   return L.divIcon({
     className: "",
-    html: `<div class="map-vehicle-marker" style="--vehicle-color:${color}" aria-label="${mode} vehicle"><span></span><i></i><b></b></div>`,
-    iconSize: [30, 24],
-    iconAnchor: [15, 12],
+    html: `<div class="map-vehicle-dot" style="--vehicle-color:${color}" aria-label="${mode} vehicle"></div>`,
+    iconSize: [16, 16],
+    iconAnchor: [8, 8],
   });
 }
 
