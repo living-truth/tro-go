@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Markdown documents are stored locally/under the Brain, not in this repository.
+*.md
