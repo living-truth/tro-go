@@ -23,5 +23,6 @@ dist-ssr
 *.sln
 *.sw?
 
-# Markdown documents are stored locally/under the Brain, not in this repository.
+# Markdown documents are stored locally/under the Brain, except project READMEs.
 *.md
+!README.md
