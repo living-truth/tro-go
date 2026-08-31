@@ -12,8 +12,8 @@ const TopBar = ({ title }) => {
           <Bus size={18} />
         </div>
         <div>
-          <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-brand-600 dark:text-brand-400 md:hidden">Tro Go</p>
-        <h1 className="text-lg font-semibold text-ink-900 dark:text-ink-50 md:text-xl">{title}</h1>
+          <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-brand-600 dark:text-brand-400 md:hidden">Smart Transport System</p>
+          <h1 className="text-lg font-semibold text-ink-900 dark:text-ink-50 md:text-xl">{title}</h1>
         </div>
       </div>
       <Link

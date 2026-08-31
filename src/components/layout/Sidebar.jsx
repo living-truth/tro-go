@@ -16,7 +16,7 @@ const Sidebar = () => (
         <Bus size={21} />
       </div>
       <div>
-        <p className="text-lg font-bold tracking-tight text-ink-900 dark:text-ink-50">Tro Go</p>
+        <p className="text-lg font-bold tracking-tight text-ink-900 dark:text-ink-50">Smart Transport System</p>
         <p className="text-xs text-ink-400">Ghana transit companion</p>
       </div>
     </div>

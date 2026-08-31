@@ -1,18 +1,18 @@
-# Tro Go
+# Smart Transport System
 
-A TfL Go-style transit app tailored to how Ghanaians actually get around, not a literal port. Trotro (shared minibus) and Metro Mass Transit are pay-as-you-go — board freely, pay the fare once the mate comes round. STC/VIP/OA intercity coaches are seat bookings with an e-ticket. Everything runs against a single prepaid wallet (simulated MoMo top-up).
+A TfL Go-style transit app tailored to how Ghanaians actually get around, not a literal port. Trotro (shared minibus) and Metro Mass Transit are pay-as-you-go: board freely, then pay the fare once the mate comes round. STC, VIP and OA intercity coaches use seat bookings with an e-ticket. Everything runs against a single prepaid wallet with simulated mobile-money top-up.
 
 Live demo: https://living-truth.github.io/tro-go/
 
 ## Why it's not a literal clone
 
-TfL Go works because London has official live GPS/GTFS feeds for every bus and train. Ghana has no equivalent for trotro, so "live" vehicle positions here are an honest client-side simulation — real route geometry, real movement, clearly labeled as simulated rather than passed off as real data.
+TfL Go works because London has official live GPS and GTFS feeds for every bus and train. Ghana has no equivalent for trotro, so "live" vehicle positions here are an honest client-side simulation: real route geometry, real movement, and clear simulated-data labels.
 
 ## Stack
 
 React 19 + Vite + Tailwind v4, plain JS/JSX (no TypeScript). React Router (hash routing, for GitHub Pages compatibility), Zustand for wallet/saved state (persisted to localStorage), Leaflet + OpenStreetMap for the live map, `qrcode.react` for e-ticket QR codes.
 
-No backend — this is a frontend-only demo. Wallet, tickets, and saved routes all live in your browser's localStorage.
+No backend is connected yet. This is a frontend-only demonstration, so wallet activity, tickets and saved routes remain in the browser's local storage.
 
 ## Running locally
 

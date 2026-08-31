@@ -11,6 +11,12 @@ node_modules
 dist
 dist-ssr
 *.local
+.tmp/
+*.inspect.ndjson
+
+# Superseded proposal working files. Final deliverables live under outputs/.
+/STS_Proposal_*.pptx
+/outputs/
 
 # Editor directories and files
 .vscode/*
