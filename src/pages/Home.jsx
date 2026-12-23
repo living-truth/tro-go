@@ -59,7 +59,7 @@ const Home = () => {
   const handleBoard = (leg) => {
     const boardStation = stationById(leg.boardId);
     const alightStation = stationById(leg.alightId);
-    boardVehicle({
+    const result = boardVehicle({
       routeId: leg.route.id,
       routeName: `${boardStation.name} → ${alightStation.name}`,
       mode: leg.route.mode,
@@ -69,7 +69,11 @@ const Home = () => {
       fare: leg.fare,
       durationMins: leg.durationMins,
     });
-    setToast("You're on board — pay when the mate comes round.");
+    setToast(
+      result.ok
+        ? "You're on board. Pay when the mate comes round."
+        : "Pay the fare for your current ride before boarding another."
+    );
   };
 
   return (

@@ -1,6 +1,6 @@
-import { stationById } from "./stations";
+import { STATIONS, stationById } from "./stations";
 import { URBAN_ROUTES } from "./urbanRoutes";
-import { roadDistanceKm } from "./geo";
+import { haversineKm, roadDistanceKm } from "./geo";
 import { trotroFare, mmtFare } from "./fares";
 import { URBAN_SPEED_KMH } from "./speeds";
 import { findCorridor } from "./intercityRoutes";
@@ -101,6 +101,49 @@ export function findUrbanJourneys(originId, destId, limit = 4) {
     .slice(0, limit);
 }
 
+const WALK_SPEED_KMH = 4.5;
+const MAX_WALK_KM = 0.8; // straight-line
+
+const walkBetween = (from, to) => ({
+  from,
+  to,
+  durationMins: Math.max(1, Math.round((roadDistanceKm(from, to) / WALK_SPEED_KMH) * 60)),
+});
+
+/**
+ * Gets a rider between a station and a coach terminal. Uses a direct ride when
+ * one exists, otherwise a ride to (or from) a stop within walking distance.
+ * Status is 'not-needed' | 'found' | 'not-found' so the UI can show a gap.
+ */
+export function findTerminalConnector(station, terminal, towardsTerminal) {
+  if (station.id === terminal.id) return { status: "not-needed" };
+
+  const ride = (stop) =>
+    towardsTerminal
+      ? findUrbanJourneys(station.id, stop.id, 1)[0]
+      : findUrbanJourneys(stop.id, station.id, 1)[0];
+
+  const direct = ride(terminal);
+  if (direct) {
+    return { status: "found", journey: direct, walk: null, rideStop: terminal, totalDurationMins: direct.totalDurationMins };
+  }
+
+  const candidates = STATIONS.filter(
+    (s) => s.cityId === terminal.cityId && s.id !== terminal.id && haversineKm(s, terminal) <= MAX_WALK_KM
+  ).flatMap((stop) => {
+    const walk = towardsTerminal ? walkBetween(stop, terminal) : walkBetween(terminal, stop);
+    if (stop.id === station.id) {
+      return [{ status: "found", journey: null, walk, rideStop: stop, totalDurationMins: walk.durationMins }];
+    }
+    const journey = ride(stop);
+    if (!journey) return [];
+    return [{ status: "found", journey, walk, rideStop: stop, totalDurationMins: journey.totalDurationMins + walk.durationMins }];
+  });
+
+  candidates.sort((a, b) => a.totalDurationMins - b.totalDurationMins);
+  return candidates[0] ?? { status: "not-found" };
+}
+
 /**
  * Full journey plan between any two stations. Same city -> urban legs.
  * Different city -> connector legs (if needed) to/from the intercity
@@ -125,10 +168,8 @@ export function planJourney(originId, destId) {
   const originTerminal = direction === "outbound" ? corridor.originStation : corridor.destStation;
   const destTerminal = direction === "outbound" ? corridor.destStation : corridor.originStation;
 
-  const connectorToTerminal =
-    origin.id === originTerminal.id ? null : findUrbanJourneys(origin.id, originTerminal.id, 1)[0] ?? null;
-  const connectorFromTerminal =
-    dest.id === destTerminal.id ? null : findUrbanJourneys(destTerminal.id, dest.id, 1)[0] ?? null;
+  const connectorToTerminal = findTerminalConnector(origin, originTerminal, true);
+  const connectorFromTerminal = findTerminalConnector(dest, destTerminal, false);
 
   return {
     type: "intercity",

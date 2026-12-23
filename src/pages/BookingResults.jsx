@@ -1,23 +1,30 @@
 import { useMemo } from "react";
 import { useParams, useSearchParams, useNavigate, Link } from "react-router-dom";
-import { Clock, Users, ChevronLeft } from "lucide-react";
+import { CalendarDays, Clock, Users, ChevronLeft } from "lucide-react";
 import AppShell from "../components/layout/AppShell";
 import Card from "../components/ui/Card";
 import Button from "../components/ui/Button";
 import ModeBadge from "../components/ui/ModeBadge";
-import { corridorById, getTripsForCorridor } from "../data/intercityRoutes";
+import { corridorById, getTripsForCorridor, nextTravelDate } from "../data/intercityRoutes";
+import { hasDeparted, isValidDate, todayStr } from "../lib/serviceDate";
+import { heldSeats, useWalletStore } from "../store/walletStore";
 
 const BookingResults = () => {
   const { corridorId } = useParams();
-  const [searchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
   const navigate = useNavigate();
-  const date = searchParams.get("date");
-  const direction = searchParams.get("direction") || "outbound";
+  const tickets = useWalletStore((s) => s.tickets);
+  const dateParam = searchParams.get("date");
+  const direction = searchParams.get("direction") === "return" ? "return" : "outbound";
 
   const corridor = corridorById(corridorId);
+  const date = isValidDate(dateParam) || !corridor ? dateParam : nextTravelDate(corridor);
   const trips = useMemo(
-    () => (corridor && date ? getTripsForCorridor(corridorId, date, direction) : []),
-    [corridor, corridorId, date, direction]
+    () =>
+      getTripsForCorridor(corridorId, date, direction)
+        .filter((trip) => !hasDeparted(trip.date, trip.departureTime))
+        .map((trip) => ({ ...trip, seatsAvailable: trip.seatsAvailable - heldSeats(tickets, trip.id).length })),
+    [corridorId, date, direction, tickets]
   );
 
   if (!corridor) {
@@ -42,10 +49,24 @@ const BookingResults = () => {
           <p className="text-base font-semibold text-ink-900 dark:text-ink-50">
             {fromCity.name} → {toCity.name}
           </p>
-          <p className="text-xs text-ink-400">{date} · {corridor.distanceKm} km</p>
+          <p className="text-xs text-ink-400">{corridor.distanceKm} km</p>
         </div>
 
-        {trips.length === 0 && <p className="py-6 text-center text-sm text-ink-400">No trips found.</p>}
+        <label className="flex items-center gap-3 rounded-xl border border-ink-200 bg-white px-3 py-3 dark:border-ink-800 dark:bg-ink-900">
+          <CalendarDays size={16} className="shrink-0 text-brand-500" />
+          <div className="min-w-0 flex-1">
+            <p className="text-[11px] font-medium uppercase tracking-wide text-ink-400">Travel date</p>
+            <input
+              type="date"
+              min={todayStr()}
+              value={date}
+              onChange={(e) => e.target.value && setSearchParams({ date: e.target.value, direction }, { replace: true })}
+              className="w-full bg-transparent text-sm font-semibold text-ink-900 outline-none dark:text-ink-50"
+            />
+          </div>
+        </label>
+
+        {trips.length === 0 && <p className="py-6 text-center text-sm text-ink-400">No more departures on this date. Try another day.</p>}
 
         {trips.map((trip) => (
           <Card key={trip.id}>

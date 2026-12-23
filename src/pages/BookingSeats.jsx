@@ -1,11 +1,17 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { AlertTriangle } from "lucide-react";
 import AppShell from "../components/layout/AppShell";
 import SeatMap from "../components/booking/SeatMap";
 import Button from "../components/ui/Button";
 import ModeBadge from "../components/ui/ModeBadge";
-import { useWalletStore } from "../store/walletStore";
+import { heldSeats, useWalletStore } from "../store/walletStore";
+
+const BOOKING_ERRORS = {
+  insufficient: "Insufficient wallet balance. Top up first.",
+  "seat-taken": "That seat is already taken. Choose another one.",
+  departed: "This coach has already left. Choose a later departure.",
+};
 
 const BookingSeats = () => {
   const { state } = useLocation();
@@ -15,6 +21,11 @@ const BookingSeats = () => {
   const [error, setError] = useState(null);
   const bookTrip = useWalletStore((s) => s.bookTrip);
   const balance = useWalletStore((s) => s.balance);
+  const tickets = useWalletStore((s) => s.tickets);
+  const takenSeats = useMemo(
+    () => (trip ? new Set([...trip.takenSeats, ...heldSeats(tickets, trip.id)]) : new Set()),
+    [trip, tickets]
+  );
 
   if (!trip) {
     return (
@@ -32,7 +43,7 @@ const BookingSeats = () => {
     if (!selected) return;
     const result = bookTrip(trip, selected);
     if (!result.ok) {
-      setError("Insufficient wallet balance — top up first.");
+      setError(BOOKING_ERRORS[result.reason]);
       return;
     }
     navigate(`/ticket/${result.ticket.id}`, { state: { ticket: result.ticket } });
@@ -65,7 +76,7 @@ const BookingSeats = () => {
           </span>
         </div>
 
-        <SeatMap takenSeats={trip.takenSeats} selected={selected} onSelect={setSelected} />
+        <SeatMap takenSeats={takenSeats} selected={selected} onSelect={setSelected} />
 
         {error && (
           <p className="flex items-center justify-center gap-1.5 text-sm font-medium text-ruby-600">

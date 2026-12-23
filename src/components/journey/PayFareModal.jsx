@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { X, Smartphone, CheckCircle2, AlertTriangle } from "lucide-react";
 import { useWalletStore } from "../../store/walletStore";
 import Button from "../ui/Button";
@@ -12,13 +12,17 @@ const PayFareModal = ({ onClose, onPaid }) => {
   const payActiveFare = useWalletStore((s) => s.payActiveFare);
   const balance = useWalletStore((s) => s.balance);
 
+  // Closing the sheet mid-scan cancels the payment.
+  const timerRef = useRef(null);
+  useEffect(() => () => clearTimeout(timerRef.current), []);
+
   if (!activeBoarding) return null;
   const insufficient = balance < activeBoarding.fare;
 
   const handleTap = () => {
     if (insufficient) return;
     setStage(STAGE.SCANNING);
-    setTimeout(() => {
+    timerRef.current = setTimeout(() => {
       const result = payActiveFare();
       setStage(result.ok ? STAGE.DONE : STAGE.FAILED);
     }, 1400);

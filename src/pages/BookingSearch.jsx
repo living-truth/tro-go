@@ -7,8 +7,7 @@ import Button from "../components/ui/Button";
 import Card from "../components/ui/Card";
 import { cityById } from "../data/cities";
 import { findCorridor } from "../data/intercityRoutes";
-
-const todayStr = () => new Date().toISOString().slice(0, 10);
+import { todayStr } from "../lib/serviceDate";
 
 const CityField = ({ label, city, onClick }) => (
   <button
