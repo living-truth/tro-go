@@ -2,6 +2,7 @@ import { cityById } from "./cities";
 import { stationById } from "./stations";
 import { roadDistanceKm } from "./geo";
 import { intercityFare } from "./fares";
+import { hasDeparted, todayStr, tomorrowStr } from "../lib/serviceDate";
 
 const TERMINAL_BY_CITY = {
   accra: "tudu",
@@ -51,6 +52,13 @@ export const INTERCITY_CORRIDORS = RAW_CORRIDORS.map(buildCorridor);
 export const OPERATOR_NAMES = OPERATORS;
 
 export const corridorById = (id) => INTERCITY_CORRIDORS.find((c) => c.id === id);
+
+/** Today while a coach is still to leave, otherwise tomorrow. */
+export function nextTravelDate(corridor) {
+  const today = todayStr();
+  const runsToday = Object.values(corridor.operators).flat().some((time) => !hasDeparted(today, time));
+  return runsToday ? today : tomorrowStr();
+}
 
 export function findCorridor(originCityId, destCityId) {
   return INTERCITY_CORRIDORS.find(

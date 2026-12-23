@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { X, CheckCircle2 } from "lucide-react";
 import Button from "../ui/Button";
 import { useWalletStore, MOMO_PROVIDERS } from "../../store/walletStore";
@@ -11,10 +11,14 @@ const TopUpModal = ({ onClose }) => {
   const [provider, setProvider] = useState(MOMO_PROVIDERS[0]);
   const [stage, setStage] = useState("form"); // form | processing | done
 
+  // Closing the sheet mid-confirmation cancels the top-up.
+  const timerRef = useRef(null);
+  useEffect(() => () => clearTimeout(timerRef.current), []);
+
   const handleConfirm = () => {
     if (!amount || amount <= 0) return;
     setStage("processing");
-    setTimeout(() => {
+    timerRef.current = setTimeout(() => {
       topUp(Number(amount), provider);
       setStage("done");
     }, 1200);
